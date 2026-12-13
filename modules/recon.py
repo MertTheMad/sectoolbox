@@ -47,7 +47,7 @@ class ReconOrchestrator:
         if 80 in open_ports or 443 in open_ports:
             scheme = "https" if 443 in open_ports else "http"
             url = f"{scheme}://{self.target}"
-            collected.append(self._run_optional("web_fuzzer", "WebFuzzer", url, "wordlist.txt"))
+            collected.append(self._run_optional("web_fuzzer", "WebFuzzer", url, "wordlists/common.txt"))
             collected.append(self._run_optional("http_analyzer", "HttpAnalyzer", url))
 
         return self._aggregate(collected, round(time.time() - start, 2))
