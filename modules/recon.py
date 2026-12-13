@@ -53,15 +53,42 @@ class ReconOrchestrator:
         return self._aggregate(collected, round(time.time() - start, 2))
 
     def _aggregate(self, collected: list, elapsed: float) -> dict:
-        """[B DOLDURACAK] Alt sonuçları tek 'recon raporu'na birleştirir/normalize eder.
-        Şimdilik STUB: ham sonuçları döndürür."""
+        """Merge module results into one flat, source-tagged recon result (B).
+
+        Status is "error" only when every module failed; partial failures keep
+        "success" and are listed in meta["errors"].
+        """
+        modules, findings, errors = [], [], []
+        for item in collected:
+            if not isinstance(item, dict):
+                continue
+            name = item.get("module") or "unknown"
+            status = item.get("status") if item.get("status") in ("success", "error") else "error"
+            rows = [row for row in (item.get("results") or []) if isinstance(row, dict)]
+            modules.append({"module": name, "status": status, "findings": len(rows)})
+            findings.extend(
+                {"source": name, **{k: v for k, v in row.items() if k != "source"}}
+                for row in rows
+            )
+            if status == "error":
+                errors.append(f"{name}: {item.get('error') or 'unknown error'}")
+
+        all_failed = not modules or len(errors) == len(modules)
         return {
             "module": "recon",
             "target": self.target,
-            "status": "success",
-            "results": collected,
-            "meta": {"elapsed": elapsed, "modules": [item["module"] for item in collected]},
-            "error": None,
+            "status": "error" if all_failed else "success",
+            "results": findings,
+            "meta": {
+                "elapsed": elapsed,
+                "modules": [m["module"] for m in modules],
+                "module_status": {m["module"]: m["status"] for m in modules},
+                "findings_per_module": {m["module"]: m["findings"] for m in modules},
+                "total_findings": len(findings),
+                "partial": bool(errors) and not all_failed,
+                "errors": errors,
+            },
+            "error": ("; ".join(errors) or "No modules ran") if all_failed else None,
         }
 
 
