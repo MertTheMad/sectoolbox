@@ -91,7 +91,7 @@ python main.py scan      -t 127.0.0.1 -p 1-1024       # TCP port scan
 python main.py dnsenum   -d example.com               # DNS records
 python main.py subdomain -d example.com               # crt.sh subdomains
 python main.py httphdr   -u http://127.0.0.1:8000     # headers, tech, security score
-python main.py fuzz      -u http://127.0.0.1:8000 -w wordlist.txt
+python main.py fuzz      -u http://127.0.0.1:8000 -w wordlists/common.txt
 python main.py hashid    -s 5f4dcc3b5aa765d61d8327deb882cf99
 python main.py wordlist  -k acme,2024,admin -o acme.txt
 ```
@@ -110,7 +110,7 @@ Every module can also be run directly for quick tests:
 python -m modules.hash_identifier 5f4dcc3b5aa765d61d8327deb882cf99
 python -m modules.subdomain_finder example.com
 python -m modules.http_analyzer http://127.0.0.1:8000
-python -m modules.web_fuzzer http://127.0.0.1:8000 wordlist.txt 20
+python -m modules.web_fuzzer http://127.0.0.1:8000 wordlists/common.txt 20
 ```
 
 ### Python API and reporting
@@ -190,15 +190,16 @@ _Screenshots and the demo video will be added here._
 ## Responsible use
 
 - Test only your own systems, intentionally vulnerable labs (e.g. DVWA, Juice
-  Shop, HackTheBox, TryHackMe) or targets covered by a written authorization.
+  Shop, HackTheBox, TryHackMe), `scanme.nmap.org` (Nmap's official test host,
+  which permits port scanning) or targets covered by a written authorization.
 - `subdomain_finder` is passive: it queries public certificate transparency logs
   and never contacts the target. `web_fuzzer` and `port_scanner` are active and
   generate traffic — keep thread counts reasonable.
 
 ## Authors
 
-- [MertTheMad](https://github.com/MertTheMad) — core infrastructure, CLI, port scanner, DNS enumeration, wordlist generator, recon
-- [Kemal61413](https://github.com/Kemal61413) — reporter, web fuzzer, hash identifier, subdomain finder, HTTP analyzer, recon aggregation, documentation
+- **Mert Ali Bağlıoğlu** ([@MertTheMad](https://github.com/MertTheMad)) — core infrastructure, CLI, port scanner, DNS enumeration, wordlist generator, recon flow
+- **Kemal Eren Koç** ([@Kemal61413](https://github.com/Kemal61413)) — reporter, web fuzzer, hash identifier, subdomain finder, HTTP analyzer, recon aggregation, documentation
 
 ## License
 
