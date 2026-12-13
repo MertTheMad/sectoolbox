@@ -85,21 +85,33 @@ pip install -r requirements.txt
 
 ```bash
 python main.py --help
+
+python main.py recon     -t 127.0.0.1 -p 1-1024       # automated recon chain
+python main.py scan      -t 127.0.0.1 -p 1-1024       # TCP port scan
+python main.py dnsenum   -d example.com               # DNS records
+python main.py subdomain -d example.com               # crt.sh subdomains
+python main.py httphdr   -u http://127.0.0.1:8000     # headers, tech, security score
+python main.py fuzz      -u http://127.0.0.1:8000 -w wordlist.txt
+python main.py hashid    -s 5f4dcc3b5aa765d61d8327deb882cf99
+python main.py wordlist  -k acme,2024,admin -o acme.txt
 ```
+
+Add `--json report.json` to any command to save the result as a JSON report.
+
+For `fuzz`, any newline-separated wordlist works, for example the
+`Discovery/Web-Content` lists from [SecLists](https://github.com/danielmiessler/SecLists),
+or a custom list built with the `wordlist` command.
 
 ### Running modules individually
 
-Every module can be run directly for quick tests:
+Every module can also be run directly for quick tests:
 
 ```bash
 python -m modules.hash_identifier 5f4dcc3b5aa765d61d8327deb882cf99
 python -m modules.subdomain_finder example.com
-python -m modules.http_analyzer https://your-lab.local
-python -m modules.web_fuzzer http://127.0.0.1:8000 wordlists/common.txt 20
+python -m modules.http_analyzer http://127.0.0.1:8000
+python -m modules.web_fuzzer http://127.0.0.1:8000 wordlist.txt 20
 ```
-
-For `web_fuzzer`, any newline-separated wordlist works, for example the
-`Discovery/Web-Content` lists from [SecLists](https://github.com/danielmiessler/SecLists).
 
 ### Python API and reporting
 
