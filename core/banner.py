@@ -13,7 +13,7 @@ def show_banner() -> None:
     console.print(
         Panel(
             "[bold white]Reconnaissance & Information Gathering Toolkit[/bold white]\n"
-            "[dim]by MertTheMad  •  sürüm 0.1[/dim]\n"
+            "[dim]by Mert & Kemal  •  sürüm 0.1[/dim]\n"
             "[bold yellow]Yalnızca yetkili/izinli sistemlerde kullanın.[/bold yellow]",
             border_style="cyan",
             padding=(1, 2),
